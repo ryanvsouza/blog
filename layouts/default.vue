@@ -19,6 +19,13 @@
     </div>
 
     <footer class="footer">
+      <div class="web-buttons">
+        <NuxtLink to="/" title="Link to this blog with this button"><img src="/buttons/rhyzzor.svg" alt="Rhyzzor's Blog" width="88" height="31" /></NuxtLink>
+        <NuxtLink to="https://nuxt.com" target="_blank"><img src="/buttons/nuxt.svg" alt="Powered by Nuxt" width="88" height="31" /></NuxtLink>
+        <NuxtLink to="https://vercel.com" target="_blank"><img src="/buttons/vercel.svg" alt="Hosted on Vercel" width="88" height="31" /></NuxtLink>
+        <NuxtLink to="/rss.xml" external target="_blank"><img src="/buttons/rss.svg" alt="RSS feed" width="88" height="31" /></NuxtLink>
+        <img src="/buttons/brasil.svg" alt="Made in Brasil" width="88" height="31" />
+      </div>
       <p>
         © 2025 - {{ new Date().getFullYear() }} Rhyzzor · Icons by
         <a href="https://game-icons.net" target="_blank">game-icons.net</a>
@@ -76,6 +83,23 @@
   gap: 10px;
   padding: 12px;
   background: url("/ui/stone.svg");
+}
+
+.web-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.web-buttons img {
+  display: block;
+  image-rendering: pixelated;
+}
+
+.web-buttons a:hover img {
+  filter: brightness(1.2);
 }
 
 .footer a {
