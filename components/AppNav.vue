@@ -12,6 +12,7 @@
     <details open>
       <summary class="box-title"><span><AppIcon name="shield" /> About</span></summary>
       <ul class="menu">
+        <li><NuxtLink to="/about"><AppIcon name="shield" /> Author</NuxtLink></li>
         <li><NuxtLink to="/projects"><AppIcon name="chest" /> Projects</NuxtLink></li>
       </ul>
     </details>

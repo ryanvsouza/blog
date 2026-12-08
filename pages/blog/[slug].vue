@@ -10,6 +10,10 @@
       <table class="table post-info">
         <tbody>
           <tr>
+            <td><strong>Author:</strong></td>
+            <td><NuxtLink to="/about" rel="author">Ryan Vieira (Rhyzzor)</NuxtLink></td>
+          </tr>
+          <tr>
             <td><strong>Created at:</strong></td>
             <td>{{ dateFormat(post.date, true) }}</td>
           </tr>
