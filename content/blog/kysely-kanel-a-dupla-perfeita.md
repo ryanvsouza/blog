@@ -2,20 +2,20 @@
 ogImage: 
   component: BlogPost
   props:
-    title: "[BR] Kysely + Kanel, a dupla perfeita"
+    title: "Kysely + Kanel, a dupla perfeita"
     description: "Como configurar e integrar o Kysely, um query builder type-safe, com o Kanel, uma ferramenta que automatiza a geração de interfaces do banco de dados. Uma combinação perfeita para substituir o Raw SQL com segurança e eficiência."
 sitemap:
   lastmod: 2025-04-15
 robots: index, follow
 schemaOrg:
   - "@type": "BlogPosting"
-    headline: "[BR] Kysely + Kanel, a dupla perfeita"
+    headline: "Kysely + Kanel, a dupla perfeita"
     author: 
       type: "Person"
       name: "Rhyzzor"
     datePublished: "2024-12-24"
 description: Como configurar e integrar o Kysely, um query builder type-safe, com o Kanel, uma ferramenta que automatiza a geração de interfaces do banco de dados. Uma combinação perfeita para substituir o Raw SQL com segurança e eficiência.
-title: "[BR] Kysely + Kanel, a dupla perfeita"
+title: "Kysely + Kanel, a dupla perfeita"
 date: "2024-12-24T18:00:00Z"
 lang: pt-BR
 tags: [typescript, database, nodejs]

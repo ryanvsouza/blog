@@ -2,14 +2,14 @@
 ogImage: 
   component: BlogPost
   props:
-    title: "[BR] C++ Addons no Node.js"
+    title: "C++ Addons no Node.js"
     description: "Uma pequena introdução ao uso de C++ Addons no Node.js"
 sitemap:
   lastmod: 2025-04-15
 robots: index, follow
 schemaOrg:
   - "@type": "BlogPosting"
-    headline: "[BR] C++ Addons no Node.js"
+    headline: "C++ Addons no Node.js"
     author: 
       type: "Person"
       name: "Rhyzzor"
@@ -18,7 +18,7 @@ description: Uma pequena introdução ao uso de C++ Addons no Node.js
 date: "2024-12-02T18:00:00Z"
 lang: pt-BR
 tags: [nodejs, cpp]
-title: "[BR] C++ Addons no Node.js"
+title: "C++ Addons no Node.js"
 ---
 ### O que são C++ Addons?
 

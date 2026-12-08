@@ -121,6 +121,22 @@ code {
 	margin-top: 8px;
 }
 
+.lang-badge {
+	display: inline-block;
+	margin-left: 6px;
+	padding: 0 4px;
+	font-family: Verdana, sans-serif;
+	font-size: 9px;
+	font-weight: bold;
+	line-height: 14px;
+	vertical-align: middle;
+	text-transform: uppercase;
+	text-shadow: none;
+	color: #fff;
+	background: #1d6b2a;
+	border: 1px solid #f0c860;
+}
+
 /* ---- Ornamental heading ---- */
 .section-heading {
 	display: flex;

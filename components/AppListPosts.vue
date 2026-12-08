@@ -5,6 +5,7 @@
       <p v-for="post in posts" :key="post.id">
         <span class="ticker-date">{{ dateFormat(post.date) }}</span>
         <NuxtLink :to="post.path">{{ post.title }}</NuxtLink>
+        <span v-if="post.lang !== 'en'" class="lang-badge">{{ post.lang }}</span>
       </p>
     </div>
   </section>
@@ -13,7 +14,10 @@
 
   <article v-for="(post, i) in posts" :key="post.id" class="box">
     <div class="box-title">
-      <span><AppIcon name="quill" /> {{ post.title }}</span>
+      <span>
+        <AppIcon name="quill" /> {{ post.title }}
+        <span v-if="post.lang !== 'en'" class="lang-badge">{{ post.lang }}</span>
+      </span>
       <small>{{ dateFormat(post.date) }}</small>
     </div>
     <div class="box-body">
