@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="64" viewBox="0 0 96 64">
+  <filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.2 .9"/></filter>
+  <rect width="96" height="64" fill="#0f0d0b"/>
+  <g fill="#2a2621" stroke="#0a0807" stroke-width="2">
+    <rect x="1" y="1" width="46" height="30" rx="3"/>
+    <rect x="49" y="1" width="46" height="30" rx="3"/>
+    <rect x="-23" y="33" width="46" height="30" rx="3"/>
+    <rect x="25" y="33" width="46" height="30" rx="3"/>
+    <rect x="73" y="33" width="46" height="30" rx="3"/>
+  </g>
+  <g stroke="#3d372f" stroke-width="1.5" fill="none">
+    <path d="M3 4h42M51 4h42M27 36h42M-21 36h42M75 36h42"/>
+  </g>
+  <rect width="96" height="64" filter="url(#n)" opacity=".5"/>
+</svg>

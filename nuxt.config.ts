@@ -4,9 +4,6 @@ import { definePerson } from "nuxt-schema-org/schema";
 export default defineNuxtConfig({
 	compatibilityDate: "2024-11-01",
 	devtools: { enabled: true },
-	app: {
-		pageTransition: { name: "slide-right", mode: "out-in" },
-	},
 	robots: {
 		allow: "*",
 	},
@@ -44,7 +41,7 @@ export default defineNuxtConfig({
 			ogDescription: "A blog to document my journey",
 			twitterDescription: "A blog to document my journey",
 			themeColor: [
-				{ content: "#FFFFFF", media: "(prefers-color-scheme: light)" },
+				{ content: "#0d0f1a" },
 			],
 		},
 	},
@@ -60,17 +57,6 @@ export default defineNuxtConfig({
 				},
 			},
 		},
-	},
-	fonts: {
-		families: [
-			{
-				name: "JetBrains Mono",
-				weight: 300,
-				provider: "google",
-				global: true,
-				preload: true,
-			},
-		],
 	},
 	css: ["@/assets/css/main.css"],
 	modules: [

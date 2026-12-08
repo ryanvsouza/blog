@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60">
+  <defs>
+    <radialGradient id="stud" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#fff3c4"/><stop offset=".45" stop-color="#d9a94a"/><stop offset="1" stop-color="#4a2e08"/></radialGradient>
+  </defs>
+  <path d="M0 0H60L46 14H14Z" fill="#c9963c"/>
+  <path d="M0 0L14 14V46L0 60Z" fill="#b5832e"/>
+  <path d="M60 0V60L46 46V14Z" fill="#6e4815"/>
+  <path d="M0 60H60L46 46H14Z" fill="#5a3a10"/>
+  <rect x=".5" y=".5" width="59" height="59" fill="none" stroke="#120a02"/>
+  <rect x="6.5" y="6.5" width="47" height="47" fill="none" stroke="#f6d98c" opacity=".75"/>
+  <rect x="7.5" y="7.5" width="45" height="45" fill="none" stroke="#3a2406" opacity=".6"/>
+  <rect x="13.5" y="13.5" width="33" height="33" fill="none" stroke="#120a02"/>
+  <g stroke="#2a1804" stroke-width=".8" fill="url(#stud)">
+    <path d="M7 1.5L12.5 7L7 12.5L1.5 7Z"/>
+    <path d="M53 1.5L58.5 7L53 12.5L47.5 7Z"/>
+    <path d="M7 47.5L12.5 53L7 58.5L1.5 53Z"/>
+    <path d="M53 47.5L58.5 53L53 58.5L47.5 53Z"/>
+  </g>
+</svg>

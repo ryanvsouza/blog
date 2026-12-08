@@ -1,30 +1,34 @@
 <template>
-  <template v-if="post">
-    <div>
-      <section class="information">
-        <h2>{{ post.title }}</h2>
-        <p>
-          <strong> Created at:</strong> {{ dateFormat(post.date, true) }}
-        </p>
-        <p>
-          <strong>Reading time:</strong> {{ calculateReadingTime(post.rawbody) }}
-
-        </p>
-      </section>
+  <article v-if="post" class="box">
+    <div class="box-title">
+      <span><AppIcon name="scroll" /> {{ post.title }}</span>
+    </div>
+    <div class="box-body">
+      <table class="table post-info">
+        <tbody>
+          <tr>
+            <td><strong>Created at:</strong></td>
+            <td>{{ dateFormat(post.date, true) }}</td>
+          </tr>
+          <tr>
+            <td><strong>Reading time:</strong></td>
+            <td>{{ calculateReadingTime(post.rawbody) }}</td>
+          </tr>
+        </tbody>
+      </table>
 
       <ContentRenderer :value="post" class="content" tag="section" />
-    </div>
-  </template>
 
-  <template v-else>
-    <AppNotFound />
-  </template>
+      <p class="back"><NuxtLink to="/" class="button">« Back to news</NuxtLink></p>
+    </div>
+  </article>
+
+  <AppNotFound v-else />
 </template>
 
 <script lang="ts" setup>
 const route = useRoute();
 const slug = route.params.slug as string;
-
 
 const { data: post } = await useAsyncData(route.path, () => {
 	return queryCollection("blog").path(`/blog/${slug}`).first();
@@ -39,17 +43,56 @@ useSeoMeta(post.value?.seo || {});
 </script>
 
 <style>
-section strong {
-  font-weight: bold;
+.post-info {
+  width: auto;
 }
 
 .content {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing);
+  gap: 10px;
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: justify;
+}
 
-  img {
-    width: 100%;
+.content h2 {
+  font-size: 20px;
+}
+
+.content h3 {
+  font-size: 17px;
+}
+
+.content h2,
+.content h3 {
+  margin-top: 6px;
+  font-family: var(--font-title);
+  font-weight: normal;
+  color: #6b2412;
+  border-bottom: 1px dotted var(--gold-dark);
+}
+
+.content img {
+  max-width: 100%;
+  border: 3px ridge var(--gold-dark);
+}
+
+.content blockquote {
+  border-left: 4px solid var(--gold-dark);
+  background: var(--parchment-dark);
+  padding: 6px 10px;
+  font-style: italic;
+}
+
+@media (max-width: 700px) {
+  .content {
+    text-align: left;
   }
+}
+
+.back {
+  border-top: 1px dotted var(--gold-dark);
+  padding-top: 8px;
 }
 </style>

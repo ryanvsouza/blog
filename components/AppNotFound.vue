@@ -1,18 +1,17 @@
 <template>
- <div class="not-found">
-    <h2> Page Not Found </h2>
-    <p>Sorry, the page you are looking for does not exist.</p>
-    <NuxtLink to="/">Go back to home</NuxtLink>
-  </div>
+  <section class="box">
+    <div class="box-title"><span><AppIcon name="swords" /> Error 404</span></div>
+    <div class="box-body not-found">
+      <p><strong>Page not found!</strong></p>
+      <p>Sorry, the page you are looking for does not exist or was moved.</p>
+      <NuxtLink to="/" class="button">« Return to the castle</NuxtLink>
+    </div>
+  </section>
 </template>
 
 <style>
 .not-found {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing);
-  align-items: center;
-  justify-content: center;
-  height: 60vh;
+  text-align: center;
+  padding: 40px 10px;
 }
 </style>

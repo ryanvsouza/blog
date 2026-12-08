@@ -37,18 +37,17 @@ const props = defineProps({
 <style lang="scss">
 .pre {
   overflow-x: hidden;
-  border-radius: 6px;
-  background-color: #282c34;
-  border: 1px solid  #282c34;
+  background-color: #1b1e2b;
+  border: 3px inset var(--gold-dark);
   color: #abb2bf;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 12px;
 
  
 
   &-body {
     margin: 0;
     padding: .75rem 0 .75rem 0;
-    border-bottom-left-radius: 6px;
-    border-bottom-right-radius: 6px;
     overflow-x: auto;
 
     code {

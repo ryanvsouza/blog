@@ -1,38 +1,231 @@
 :root {
-	--spacing: 16px;
-	--spacing-2x: calc(var(--spacing) * 2);
+	--gold: #f0c860;
+	--gold-dark: #7a5010;
+	--parchment: #efdfb6;
+	--parchment-dark: #e0c993;
+	--ink: #2a1a08;
+	--link: #7a1a0c;
+	--link-hover: #b8320f;
+	--font-title: "MedievalSharp", Georgia, serif;
+	--font-logo: "Cinzel Decorative", "Times New Roman", serif;
+	--spacing: 8px;
+	--spacing-2x: 16px;
 }
 
 *,
 *::before,
 *::after {
-	box-sizing: 0;
+	box-sizing: border-box;
 	margin: 0;
 	padding: 0;
 }
 
-html,
-body {
-	font-family: "JetBrains Mono";
-	text-align: justify;
-
-	font-weight: 300;
-	min-height: 100vh;
-	line-height: 1.5;
-
-	list-style-type: none;
-	font-size: 16px;
-	display: flex;
-	flex-direction: column;
-	margin: 0 auto;
-	width: 50vw;
-	padding-top: var(--spacing);
-	padding-bottom: var(--spacing);
+html {
+	background: #0f0d0b url("/ui/stone.svg");
 }
 
-@media (max-width: 768px) {
-	html,
-	body {
-		width: 80vw;
+body {
+	font-family: Verdana, Tahoma, Geneva, sans-serif;
+	font-size: 12px;
+	line-height: 1.5;
+	color: var(--ink);
+	padding: 16px 8px;
+}
+
+a {
+	color: var(--link);
+	font-weight: bold;
+	text-decoration: none;
+}
+
+a:hover {
+	color: var(--link-hover);
+	text-decoration: underline;
+}
+
+h2 {
+	font-size: 15px;
+}
+
+h3 {
+	font-size: 13px;
+}
+
+ul,
+ol {
+	padding-left: 20px;
+}
+
+code {
+	font-family: "Courier New", Courier, monospace;
+}
+
+:not(pre) > code {
+	background: var(--parchment-dark);
+	border: 1px solid var(--gold-dark);
+	padding: 0 3px;
+}
+
+/* ---- Box: gilded frame + parchment ---- */
+.box {
+	border: 14px solid transparent;
+	border-image: url("/ui/frame.svg") 14 stretch;
+	background:
+		url("/ui/parchment.svg"),
+		radial-gradient(ellipse at center, var(--parchment) 55%, #d4b97e 100%);
+	box-shadow: 4px 6px 10px rgba(0, 0, 0, 0.7);
+}
+
+.box + .box {
+	margin-top: 12px;
+}
+
+.box-title {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 8px;
+	padding: 5px 22px;
+	font-family: var(--font-title);
+	font-size: 15px;
+	color: var(--gold);
+	text-shadow: 1px 1px 0 #000, 0 0 6px rgba(255, 150, 40, 0.4);
+	/* leather plate with a rivet on each side */
+	background:
+		radial-gradient(circle at 9px 50%, #fff0b0 0 1.5px, #b8862e 2.5px, #3a2406 3.5px, transparent 4px),
+		radial-gradient(circle at calc(100% - 9px) 50%, #fff0b0 0 1.5px, #b8862e 2.5px, #3a2406 3.5px, transparent 4px),
+		linear-gradient(to bottom, #7a2214 0%, #4a1008 55%, #2a0804 100%);
+	border-bottom: 2px solid #c9963c;
+	box-shadow: inset 0 1px 0 rgba(255, 220, 160, 0.3);
+}
+
+.box-title > :first-child {
+	flex: 1;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.box-title small {
+	font-family: Verdana, sans-serif;
+	font-size: 10px;
+	color: #f5deb3;
+	text-shadow: 1px 1px 0 #000;
+}
+
+.box-body {
+	padding: 10px 12px;
+}
+
+.box-body > * + * {
+	margin-top: 8px;
+}
+
+/* ---- Ornamental heading ---- */
+.section-heading {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 16px 0 10px;
+	font-family: var(--font-title);
+	font-size: 18px;
+	font-weight: normal;
+	color: var(--gold);
+	text-shadow: 2px 2px 0 #000;
+}
+
+.section-heading::before,
+.section-heading::after {
+	content: "";
+	flex: 1;
+	height: 3px;
+	border-top: 1px solid #f6d98c;
+	border-bottom: 1px solid var(--gold-dark);
+}
+
+/* ---- Wooden button ---- */
+.button {
+	display: inline-block;
+	font-family: var(--font-title);
+	font-size: 13px;
+	font-weight: normal;
+	color: var(--gold);
+	text-shadow: 1px 1px 0 #000;
+	padding: 3px 14px;
+	background: linear-gradient(to bottom, #8b5a24, #5a3412 60%, #3a200a);
+	border: 2px solid;
+	border-color: #c9963c #3a2406 #3a2406 #c9963c;
+	box-shadow: 0 0 0 1px #120a02;
+}
+
+.button:hover {
+	color: #fff3c4;
+	text-decoration: none;
+	background: linear-gradient(to bottom, #a06a2c, #6b4018 60%, #4a2a0e);
+}
+
+/* ---- Classic tables ---- */
+.table {
+	width: 100%;
+	border-collapse: collapse;
+	border: 2px solid var(--gold-dark);
+}
+
+.table th {
+	background: linear-gradient(to bottom, #5a1a0c, #2a0804);
+	color: var(--gold);
+	font-family: var(--font-title);
+	font-weight: normal;
+	text-align: left;
+	font-size: 13px;
+	padding: 3px 6px;
+}
+
+.table td {
+	padding: 4px 6px;
+	border: 1px solid #b8955a;
+	vertical-align: top;
+}
+
+.table tr:nth-child(even) td {
+	background: rgba(160, 120, 50, 0.15);
+}
+
+.blink {
+	color: #c00;
+	font-weight: bold;
+	font-size: 10px;
+	animation: blink 1s steps(2, start) infinite;
+}
+
+@keyframes blink {
+	to {
+		visibility: hidden;
 	}
 }
+
+@media (max-width: 700px) {
+	body {
+		padding: 4px;
+	}
+
+	.box {
+		border-width: 10px;
+	}
+
+	.box-title {
+		font-size: 14px;
+		padding: 4px 18px;
+	}
+
+	.box-body {
+		padding: 8px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.blink {
+		animation: none;
+	}
+}
+

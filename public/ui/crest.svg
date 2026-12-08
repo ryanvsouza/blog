@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="blade" x1="0" x2="1"><stop offset="0" stop-color="#f4f7fa"/><stop offset=".5" stop-color="#b8c2cc"/><stop offset="1" stop-color="#6e7a86"/></linearGradient>
+    <linearGradient id="field" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a3201a"/><stop offset="1" stop-color="#4a0b07"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b0"/><stop offset=".5" stop-color="#d9a94a"/><stop offset="1" stop-color="#7a5010"/></linearGradient>
+  </defs>
+  <g id="sword" transform="rotate(-45 60 60)">
+    <path d="M57 6L60 0L63 6V78H57Z" fill="url(#blade)" stroke="#2a2f36"/>
+    <rect x="44" y="78" width="32" height="6" rx="3" fill="url(#gold)" stroke="#3a2406"/>
+    <rect x="57" y="84" width="6" height="20" fill="#4a2a12" stroke="#1a0c04"/>
+    <circle cx="60" cy="108" r="5" fill="url(#gold)" stroke="#3a2406"/>
+  </g>
+  <use href="#sword" transform="matrix(-1 0 0 1 120 0)"/>
+  <path d="M60 22L92 32V60C92 82 78 96 60 104C42 96 28 82 28 60V32Z" fill="url(#field)" stroke="url(#gold)" stroke-width="5"/>
+  <path d="M60 30L84 38V60C84 77 74 88 60 95C46 88 36 77 36 60V38Z" fill="none" stroke="#f6d98c" stroke-width="1" opacity=".5"/>
+  <text x="60" y="76" text-anchor="middle" font-family="Georgia, serif" font-size="38" font-weight="bold" fill="url(#gold)" stroke="#3a2406" stroke-width="1">R</text>
+</svg>
