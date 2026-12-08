@@ -14,7 +14,6 @@ export default defineNuxtConfig({
 		name: "Rhyzzor's Blog",
 	},
 	schemaOrg: {
-		debug: true,
 		identity: definePerson({
 			name: "Rhyzzor",
 			alternateName: "Ryan Vieira",
