@@ -9,7 +9,15 @@ useHead({
 	htmlAttrs: {
 		lang: "en",
 	},
-	link: [{ rel: "icon", type: "image/x-icon", href: "/favicon.ico" }],
+	link: [
+		{ rel: "icon", type: "image/x-icon", href: "/favicon.ico" },
+		{
+			rel: "alternate",
+			type: "application/rss+xml",
+			title: "Rhyzzor's Blog",
+			href: "/rss.xml",
+		},
+	],
 });
 
 // Gold sparks on click, a nod to 2000s cursor effects

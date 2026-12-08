@@ -5,6 +5,7 @@
       <ul class="menu">
         <li><NuxtLink to="/"><AppIcon name="quill" /> Latest News</NuxtLink></li>
         <li><NuxtLink to="/archive"><AppIcon name="scroll" /> Archive</NuxtLink></li>
+        <li><NuxtLink to="/rss.xml" external target="_blank"><AppIcon name="banner" /> RSS Feed</NuxtLink></li>
       </ul>
     </details>
 
