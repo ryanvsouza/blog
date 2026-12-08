@@ -22,11 +22,11 @@ export default defineNuxtConfig({
 			name: "Rhyzzor",
 			alternateName: "Ryan Vieira",
 			description: "Software Engineer",
-			image: "https://github.com/rhyzzor.png",
+			image: "https://github.com/ryanvsouza.png",
 			url: "https://blog.rhyzzor.com",
 			sameAs: [
 				"https://twitter.com/rhyzzor",
-				"https://github.com/rhyzzor",
+				"https://github.com/ryanvsouza",
 				"https://linkedin.com/in/ryanvsouza",
 				"https://bot.rhyzzor.com",
 			],

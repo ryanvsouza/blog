@@ -235,4 +235,4 @@ Repare que a tipagem que o Kanel gerou está funcionando corretamente, porque no
 
 Essa é uma dupla que gosto bastante de utilizar em meus projetos pessoais e até mesmo no trabalho (quando tenho a liberdade para isso). Um query builder é a ferramenta essencial para todos que gostam da flexibilidade que o Raw SQL oferece, mas também optam por um caminho "mais seguro". O Kanel também já me poupou muitas horas de debug e criação de novas tipagens. Eu recomendo fortemente que você crie um projeto com esses dois, você com certeza não irá se arrepender.
 
-**Link do Repositório:** [frankenstein-nodejs](https://github.com/rhyzzor/frankenstein-nodejs)
+**Link do Repositório:** [frankenstein-nodejs](https://github.com/ryanvsouza/frankenstein-nodejs)

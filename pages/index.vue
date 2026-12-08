@@ -9,7 +9,7 @@
           experiences and keep track of everything I've learned and accomplished along the way.
         </p>
         <p>
-          This is the <NuxtLink to="https://github.com/rhyzzor/blog" target="_blank">blog repository</NuxtLink>, you can
+          This is the <NuxtLink to="https://github.com/ryanvsouza/blog" target="_blank">blog repository</NuxtLink>, you can
           see the source code of this blog.
         </p>
       </div>

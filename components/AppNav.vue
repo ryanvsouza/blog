@@ -17,7 +17,7 @@
     <details open>
       <summary class="box-title"><span><AppIcon name="swords" /> Community</span></summary>
       <ul class="menu">
-        <li><NuxtLink to="https://github.com/rhyzzor" target="_blank"><AppIcon name="castle" /> GitHub</NuxtLink></li>
+        <li><NuxtLink to="https://github.com/ryanvsouza" target="_blank"><AppIcon name="castle" /> GitHub</NuxtLink></li>
         <li><NuxtLink to="https://www.linkedin.com/in/ryanvsouza/" target="_blank"><AppIcon name="banner" /> LinkedIn</NuxtLink></li>
         <li><NuxtLink to="https://bot.rhyzzor.com" target="_blank"><AppIcon name="potion" /> Rhyzzor Bot</NuxtLink></li>
       </ul>
