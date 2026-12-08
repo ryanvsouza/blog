@@ -5,6 +5,7 @@ export default defineNuxtConfig({
 	compatibilityDate: "2024-11-01",
 	devtools: { enabled: true },
 	ogImage: {
+		fonts: ["MedievalSharp:400"],
 		componentOptions: {
 			global: true,
 		},
