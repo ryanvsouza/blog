@@ -33,10 +33,7 @@ defineProps({
         <div
           style="display: flex; justify-content: space-between; align-items: center; padding-top: 16px; border-top: 2px solid #7a5010; font-family: 'MedievalSharp'; font-size: 30px; color: #c9963c"
         >
-          <div style="display: flex; align-items: center">
-            <img src="/ui/crest.svg" width="72" height="72" />
-            <span style="margin-left: 16px">Rhyzzor's Blog</span>
-          </div>
+          <span>† Rhyzzor's Blog †</span>
           <span>blog.rhyzzor.com</span>
         </div>
       </div>
