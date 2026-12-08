@@ -4,6 +4,7 @@
       <summary class="box-title"><span><AppIcon name="scroll" /> News</span></summary>
       <ul class="menu">
         <li><NuxtLink to="/"><AppIcon name="quill" /> Latest News</NuxtLink></li>
+        <li><NuxtLink to="/archive"><AppIcon name="scroll" /> Archive</NuxtLink></li>
       </ul>
     </details>
 

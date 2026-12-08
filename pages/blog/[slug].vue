@@ -17,6 +17,15 @@
             <td><strong>Reading time:</strong></td>
             <td>{{ calculateReadingTime(post.rawbody) }}</td>
           </tr>
+          <tr v-if="post.tags.length">
+            <td><strong>Tags:</strong></td>
+            <td>
+              <template v-for="(tag, i) in post.tags" :key="tag">
+                <NuxtLink :to="{ path: '/archive', query: { tag } }">{{ tag }}</NuxtLink>
+                <span v-if="i < post.tags.length - 1">, </span>
+              </template>
+            </td>
+          </tr>
         </tbody>
       </table>
 
