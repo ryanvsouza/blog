@@ -41,7 +41,10 @@ if (post.value?.ogImage) {
 	defineOgImage(post.value.ogImage);
 }
 
-useHead(post.value?.head || {});
+useHead({
+	...post.value?.head,
+	htmlAttrs: { lang: post.value?.lang ?? "en" },
+});
 useSeoMeta(post.value?.seo || {});
 </script>
 
