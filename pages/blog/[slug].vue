@@ -54,7 +54,15 @@ useHead({
 	...post.value?.head,
 	htmlAttrs: { lang: post.value?.lang ?? "en" },
 });
-useSeoMeta(post.value?.seo || {});
+useSeoMeta({
+	...post.value?.seo,
+	ogType: "article",
+	ogDescription: post.value?.description,
+	twitterDescription: post.value?.description,
+	ogLocale: post.value?.lang === "pt-BR" ? "pt_BR" : "en_US",
+	articlePublishedTime: post.value?.date,
+	articleTag: post.value?.tags,
+});
 </script>
 
 <style>

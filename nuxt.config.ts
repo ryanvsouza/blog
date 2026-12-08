@@ -13,6 +13,8 @@ export default defineNuxtConfig({
 	site: {
 		url: "https://blog.rhyzzor.com",
 		name: "Rhyzzor's Blog",
+		description: "A blog to share my interests and document my journey.",
+		defaultLocale: "en",
 	},
 	schemaOrg: {
 		identity: definePerson({
@@ -34,9 +36,6 @@ export default defineNuxtConfig({
 			googleSiteVerification: "vXDc6EPwMC39SuQCnExHo4Ybip4nlYNthSWahECVZak",
 			author: "Rhyzzor",
 			ogType: "website",
-			description: "A blog to document my journey",
-			ogDescription: "A blog to document my journey",
-			twitterDescription: "A blog to document my journey",
 			themeColor: [
 				{ content: "#0d0f1a" },
 			],
