@@ -1,6 +1,7 @@
 <template>
   <header class="banner">
     <div class="torch-holder" aria-hidden="true">
+      <span v-for="n in 6" :key="n" class="ember" />
       <img src="/ui/torch.svg" alt="" class="torch" width="32" height="80" />
     </div>
 
@@ -13,6 +14,7 @@
     </NuxtLink>
 
     <div class="torch-holder torch-right" aria-hidden="true">
+      <span v-for="n in 6" :key="n" class="ember" />
       <img src="/ui/torch.svg" alt="" class="torch" width="32" height="80" />
     </div>
   </header>
@@ -75,8 +77,42 @@
   position: relative;
 }
 
+.ember {
+  position: absolute;
+  top: 14px;
+  left: 15px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #ffc04a;
+  box-shadow: 0 0 4px #ff8a2a;
+  opacity: 0;
+  animation: ember 2.4s ease-out infinite;
+}
+
+.ember:nth-child(2) { animation-delay: 0.4s; --drift: -10px; }
+.ember:nth-child(3) { animation-delay: 0.8s; --drift: 8px; }
+.ember:nth-child(4) { animation-delay: 1.2s; --drift: -4px; }
+.ember:nth-child(5) { animation-delay: 1.6s; --drift: 12px; }
+.ember:nth-child(6) { animation-delay: 2s; --drift: -8px; }
+
+@keyframes ember {
+  0% { opacity: 1; transform: translate(0, 0); }
+  100% { opacity: 0; transform: translate(var(--drift, 5px), -50px); }
+}
+
 .crest {
-  filter: drop-shadow(3px 4px 4px #000);
+  transition: transform 0.4s;
+  animation: crest-glow 3s ease-in-out infinite alternate;
+}
+
+.banner-title:hover .crest {
+  transform: rotate(-8deg) scale(1.08);
+}
+
+@keyframes crest-glow {
+  from { filter: drop-shadow(3px 4px 4px #000); }
+  to { filter: drop-shadow(3px 4px 4px #000) drop-shadow(0 0 12px rgba(255, 160, 50, 0.6)); }
 }
 
 @keyframes flicker {

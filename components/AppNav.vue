@@ -70,10 +70,23 @@ const { data: postCount } = await useAsyncData("post-count", () =>
   padding: 4px 8px;
 }
 
+.menu a {
+  transition: padding-left 0.2s, background 0.2s, text-shadow 0.2s;
+}
+
 .menu a:hover,
 .menu a.router-link-exact-active {
   background: linear-gradient(to right, rgba(201, 150, 60, 0.45), transparent);
   text-decoration: none;
+}
+
+.menu a:hover {
+  padding-left: 14px;
+  text-shadow: 0 0 6px rgba(255, 190, 80, 0.8);
+}
+
+.menu a:hover .icon {
+  transform: rotate(-12deg) scale(1.25);
 }
 
 .status {
@@ -83,6 +96,17 @@ const { data: postCount } = await useAsyncData("post-count", () =>
 .online {
   color: #1a8f1a;
   font-weight: bold;
+}
+
+.online {
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    text-shadow: 0 0 8px #3f3;
+    opacity: 0.6;
+  }
 }
 
 .counter {
@@ -130,6 +154,10 @@ const { data: postCount } = await useAsyncData("post-count", () =>
   .menu-box .menu a .icon {
     width: 24px;
     height: 24px;
+  }
+
+  .menu a:hover {
+    padding-left: 2px;
   }
 
   .status-box {
