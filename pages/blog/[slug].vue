@@ -17,6 +17,10 @@
             <td><strong>Created at:</strong></td>
             <td>{{ dateFormat(post.date, true) }}</td>
           </tr>
+          <tr v-if="post.updated">
+            <td><strong>Updated at:</strong></td>
+            <td>{{ dateFormat(post.updated, true) }}</td>
+          </tr>
           <tr>
             <td><strong>Reading time:</strong></td>
             <td>{{ calculateReadingTime(post.rawbody) }}</td>
@@ -64,7 +68,7 @@ useSchemaOrg([
 		headline: post.value?.title,
 		description: post.value?.description,
 		datePublished: post.value?.date,
-		dateModified: post.value?.date,
+		dateModified: post.value?.updated ?? post.value?.date,
 		inLanguage: post.value?.lang,
 		keywords: post.value?.tags,
 	}),
@@ -77,6 +81,7 @@ useSeoMeta({
 	twitterDescription: post.value?.description,
 	ogLocale: post.value?.lang === "pt-BR" ? "pt_BR" : "en_US",
 	articlePublishedTime: post.value?.date,
+	articleModifiedTime: post.value?.updated ?? post.value?.date,
 	articleTag: post.value?.tags,
 });
 </script>
