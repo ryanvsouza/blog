@@ -58,10 +58,12 @@ if (post.value?.ogImage) {
 	defineOgImage(post.value.ogImage);
 }
 
-useHead({
-	...post.value?.head,
-	htmlAttrs: { lang: post.value?.lang ?? "en" },
-});
+useHead(post.value?.head ?? {});
+// nuxt-seo-utils also sets html lang; html attrs merge with lower priority applied last, so "low" makes the post lang win
+useHead(
+	{ htmlAttrs: { lang: post.value?.lang ?? "en" } },
+	{ tagPriority: "low" },
+);
 const publishedAt = post.value && parseDate(post.value.date).toISOString();
 const modifiedAt =
 	post.value && parseDate(post.value.updated ?? post.value.date).toISOString();

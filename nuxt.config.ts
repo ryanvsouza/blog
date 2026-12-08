@@ -21,7 +21,6 @@ export default defineNuxtConfig({
 		url: "https://blog.rhyzzor.com",
 		name: "Rhyzzor's Blog",
 		description: "A blog to share my interests and document my journey.",
-		defaultLocale: "en",
 	},
 	schemaOrg: {
 		identity: definePerson({
