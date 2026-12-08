@@ -54,6 +54,18 @@ useHead({
 	...post.value?.head,
 	htmlAttrs: { lang: post.value?.lang ?? "en" },
 });
+useSchemaOrg([
+	defineArticle({
+		"@type": "BlogPosting",
+		headline: post.value?.title,
+		description: post.value?.description,
+		datePublished: post.value?.date,
+		dateModified: post.value?.date,
+		inLanguage: post.value?.lang,
+		keywords: post.value?.tags,
+	}),
+]);
+
 useSeoMeta({
 	...post.value?.seo,
 	ogType: "article",

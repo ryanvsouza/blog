@@ -7,13 +7,6 @@ ogImage:
 sitemap:
   lastmod: 2025-04-15
 robots: index, follow
-schemaOrg:
-  - "@type": "BlogPosting"
-    headline: "Subroutines, coroutines, concurrency, parallelism and race condition"
-    author: 
-      type: "Person"
-      name: "Rhyzzor"
-    datePublished: "2025-01-24"
 description: A simple way to learn about concurrency and a little bit about processors.
 title: Subroutines, coroutines, concurrency, parallelism and race condition
 date: "2025-01-24T12:05:00Z"

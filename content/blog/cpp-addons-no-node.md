@@ -7,13 +7,6 @@ ogImage:
 sitemap:
   lastmod: 2025-04-15
 robots: index, follow
-schemaOrg:
-  - "@type": "BlogPosting"
-    headline: "C++ Addons no Node.js"
-    author: 
-      type: "Person"
-      name: "Rhyzzor"
-    datePublished: "2024-12-02"
 description: Uma pequena introdução ao uso de C++ Addons no Node.js
 date: "2024-12-02T18:00:00Z"
 lang: pt-BR
