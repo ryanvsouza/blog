@@ -4,7 +4,7 @@
       <div class="box-title"><span><AppIcon name="castle" /> Welcome, traveler!</span></div>
       <div class="box-body">
         <p>
-          I'm a software developer from Brazil, currently 22 years old. This blog serves as a personal journal where I
+          I'm a software developer from Brazil. This blog serves as a personal journal where I
           share my interests and document my journey - both in my career and life. It's a space to reflect on my
           experiences and keep track of everything I've learned and accomplished along the way.
         </p>
