@@ -49,6 +49,8 @@ export default defineNuxtConfig({
 		},
 	},
 	content: {
+		// node:sqlite (Node 22.5+) instead of the native better-sqlite3 package
+		experimental: { sqliteConnector: "native" },
 		renderer: {
 			anchorLinks: false,
 		},

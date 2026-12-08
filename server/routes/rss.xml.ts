@@ -1,3 +1,5 @@
+import parseDate from "~/utils/parse-date";
+
 const escapeXml = (value: string) =>
 	value
 		.replaceAll("&", "&amp;")
@@ -19,7 +21,7 @@ export default defineEventHandler(async (event) => {
 				.map((tag) => `<category>${escapeXml(tag)}</category>`)
 				.join("");
 
-			return `<item><title>${escapeXml(post.title)}</title><link>${url}</link><guid isPermaLink="true">${url}</guid><pubDate>${new Date(post.date).toUTCString()}</pubDate><description>${escapeXml(post.description ?? "")}</description>${categories}</item>`;
+			return `<item><title>${escapeXml(post.title)}</title><link>${url}</link><guid isPermaLink="true">${url}</guid><pubDate>${parseDate(post.date).toUTCString()}</pubDate><description>${escapeXml(post.description ?? "")}</description>${categories}</item>`;
 		})
 		.join("");
 

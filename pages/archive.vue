@@ -61,7 +61,7 @@ const postsByYear = computed(() => {
 	// posts are already sorted by date DESC, so years come out in order
 	const byYear = new Map<number, typeof filtered>();
 	for (const post of filtered) {
-		const year = new Date(post.date).getFullYear();
+		const year = parseDate(post.date).getUTCFullYear();
 		byYear.set(year, [...(byYear.get(year) ?? []), post]);
 	}
 	return [...byYear];
