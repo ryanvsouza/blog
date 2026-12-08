@@ -4,8 +4,6 @@ ogImage:
   props:
     title: "C++ Addons no Node.js"
     description: "Uma pequena introdução ao uso de C++ Addons no Node.js"
-sitemap:
-  lastmod: 2025-04-15
 robots: index, follow
 description: Uma pequena introdução ao uso de C++ Addons no Node.js
 date: "2024-12-02T18:00:00Z"
