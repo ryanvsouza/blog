@@ -1,6 +1,6 @@
 <template>
   <section class="box">
-    <div class="box-title"><span><AppIcon name="chest" /> Projects</span></div>
+    <div class="box-title"><h1><AppIcon name="chest" /> Projects</h1></div>
     <div class="box-body">
       <p>
         Welcome to my projects showcase. Here you'll find a collection of my work including open-source NPM packages

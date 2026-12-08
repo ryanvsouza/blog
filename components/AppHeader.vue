@@ -8,7 +8,7 @@
     <NuxtLink to="/" class="banner-title">
       <img src="/ui/crest.svg" alt="" width="96" height="96" class="crest" />
       <div>
-        <h1>Rhyzzor's Blog</h1>
+        <component :is="route.path === '/' ? 'h1' : 'p'" class="site-name">Rhyzzor's Blog</component>
         <p class="banner-subtitle">~ chronicles of code, systems &amp; adventures ~</p>
       </div>
     </NuxtLink>
@@ -19,6 +19,10 @@
     </div>
   </header>
 </template>
+
+<script lang="ts" setup>
+const route = useRoute();
+</script>
 
 <style>
 .banner {
@@ -44,7 +48,7 @@
   text-decoration: none;
 }
 
-.banner-title h1 {
+.banner-title .site-name {
   font-family: var(--font-logo);
   font-size: 38px;
   font-weight: 900;
@@ -148,7 +152,7 @@
     height: 64px;
   }
 
-  .banner-title h1 {
+  .banner-title .site-name {
     font-size: 26px;
   }
 }

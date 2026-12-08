@@ -106,6 +106,10 @@ code {
 	gap: 8px;
 }
 
+.box-title h1 {
+	font: inherit;
+}
+
 .box-title small {
 	font-family: Verdana, sans-serif;
 	font-size: 10px;

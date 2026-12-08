@@ -1,6 +1,6 @@
 <template>
   <section class="box">
-    <div class="box-title"><span><AppIcon name="scroll" /> News Archive</span></div>
+    <div class="box-title"><h1><AppIcon name="scroll" /> News Archive</h1></div>
     <div class="box-body">
       <p class="tag-filter">
         <strong>Filter by tag:</strong>

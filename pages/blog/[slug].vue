@@ -1,10 +1,10 @@
 <template>
   <article v-if="post" class="box">
     <div class="box-title">
-      <span>
+      <h1>
         <AppIcon name="scroll" /> {{ post.title }}
         <span v-if="post.lang !== 'en'" class="lang-badge">{{ post.lang }}</span>
-      </span>
+      </h1>
     </div>
     <div class="box-body">
       <table class="table post-info">
