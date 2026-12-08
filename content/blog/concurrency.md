@@ -17,6 +17,8 @@ schemaOrg:
 description: A simple way to learn about concurrency and a little bit about processors.
 title: Subroutines, coroutines, concurrency, parallelism and race condition
 date: "2025-01-24T12:05:00Z"
+lang: en
+tags: [concurrency, cpu, fundamentals]
 ---
 I could very well deliver a generic answer about Concurrency x Parallelism, but I don't think I'd like that very much. So... last weekend, I studied more about how  processes used to work on our computer. So to start talking about concurrency, I think it's interesting to start with the topic of "subroutines a.k.a procedures"
 

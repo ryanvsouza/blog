@@ -16,6 +16,8 @@ schemaOrg:
     datePublished: "2024-12-02"
 description: Uma pequena introdução ao uso de C++ Addons no Node.js
 date: "2024-12-02T18:00:00Z"
+lang: pt-BR
+tags: [nodejs, cpp]
 title: "[BR] C++ Addons no Node.js"
 ---
 ### O que são C++ Addons?

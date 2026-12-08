@@ -10,6 +10,8 @@ export default defineContentConfig({
 				schema: z.object({
 					date: z.date(),
 					rawbody: z.string(),
+					lang: z.enum(["en", "pt-BR"]).default("en"),
+					tags: z.array(z.string()).default([]),
 				}),
 			}),
 		),
