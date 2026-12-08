@@ -5,6 +5,10 @@ export default defineNuxtConfig({
 	compatibilityDate: "2024-11-01",
 	devtools: { enabled: true },
 	routeRules: {
+		// ponytail: content only changes on deploy, so cache every page at the edge until the next one
+		"/**": { isr: true },
+		// the tag filter reads the query string, which ISR ignores
+		"/archive": { isr: false },
 		"/blog": { redirect: { to: "/archive", statusCode: 301 } },
 	},
 	ogImage: {
