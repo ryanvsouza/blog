@@ -20,6 +20,8 @@ export default defineNuxtConfig({
 	ogImage: { zeroRuntime: true, defaults: { height: 630 } },
 	// the OG renderer only sees @nuxt/fonts families marked global
 	fonts: { families: [{ name: "MedievalSharp", weights: [400], global: true }] },
+	// a static blog has nothing to gain from polling visitors' browsers for a new version
+	skewProtection: { enabled: false },
 	site: {
 		url: "https://blog.rhyzzor.com",
 		name: "Rhyzzor's Blog",
