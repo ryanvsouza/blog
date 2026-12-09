@@ -251,11 +251,15 @@ code {
 
 /* ================= Animations ================= */
 
-html,
+html {
+	cursor: url("/ui/cursor.svg") 2 2, auto;
+}
+
+/* gauntlet points at anything clickable, sword everywhere else */
 a,
 button,
 summary {
-	cursor: url("/ui/cursor.svg") 2 2, auto;
+	cursor: url("/ui/cursor-pointer.svg") 2 6, pointer;
 }
 
 /* Glossy shine sweeping across title plates, Flash-era style */

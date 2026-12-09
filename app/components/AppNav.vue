@@ -45,7 +45,6 @@ const { data: postCount } = await useAsyncData("post-count", () =>
 
 <style>
 .menu-box summary {
-  cursor: pointer;
   list-style: none;
 }
 
