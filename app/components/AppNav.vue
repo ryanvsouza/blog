@@ -4,15 +4,15 @@
       <summary class="box-title"><span><AppIcon name="scroll" /> News</span></summary>
       <ul class="menu">
         <li><NuxtLink to="/"><AppIcon name="quill" /> Latest News</NuxtLink></li>
-        <li><NuxtLink to="/archive"><AppIcon name="scroll" /> Archive</NuxtLink></li>
-        <li><NuxtLink to="/rss.xml" external target="_blank"><AppIcon name="banner" /> RSS Feed</NuxtLink></li>
+        <li><NuxtLink to="/archive"><AppIcon name="bookshelf" /> Archive</NuxtLink></li>
+        <li><NuxtLink to="/rss.xml" external target="_blank"><AppIcon name="raven" /> RSS Feed</NuxtLink></li>
       </ul>
     </details>
 
     <details open>
       <summary class="box-title"><span><AppIcon name="shield" /> About</span></summary>
       <ul class="menu">
-        <li><NuxtLink to="/about"><AppIcon name="shield" /> Author</NuxtLink></li>
+        <li><NuxtLink to="/about"><AppIcon name="helm" /> Author</NuxtLink></li>
         <li><NuxtLink to="/projects"><AppIcon name="chest" /> Projects</NuxtLink></li>
       </ul>
     </details>
@@ -20,9 +20,9 @@
     <details open>
       <summary class="box-title"><span><AppIcon name="swords" /> Community</span></summary>
       <ul class="menu">
-        <li><NuxtLink to="https://github.com/ryanvsouza" target="_blank"><AppIcon name="castle" /> GitHub</NuxtLink></li>
-        <li><NuxtLink to="https://www.linkedin.com/in/ryanvsouza/" target="_blank"><AppIcon name="banner" /> LinkedIn</NuxtLink></li>
-        <li><NuxtLink to="https://bot.rhyzzor.com" target="_blank"><AppIcon name="potion" /> Rhyzzor Bot</NuxtLink></li>
+        <li><NuxtLink to="https://github.com/ryanvsouza" target="_blank"><AppIcon name="anvil" /> GitHub</NuxtLink></li>
+        <li><NuxtLink to="https://www.linkedin.com/in/ryanvsouza/" target="_blank"><AppIcon name="handshake" /> LinkedIn</NuxtLink></li>
+        <li><NuxtLink to="https://bot.rhyzzor.com" target="_blank"><AppIcon name="golem" /> Rhyzzor Bot</NuxtLink></li>
       </ul>
     </details>
   </nav>
