@@ -1,10 +1,4 @@
 ---
-ogImage: 
-  component: BlogPost
-  props:
-    title: "Subroutines, coroutines, concurrency, parallelism and race condition"
-    description: "A simple way to learn about concurrency and a little bit about processors."
-robots: index, follow
 description: A simple way to learn about concurrency and a little bit about processors.
 title: Subroutines, coroutines, concurrency, parallelism and race condition
 date: "2025-01-24T12:05:00Z"

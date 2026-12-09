@@ -1,10 +1,4 @@
 ---
-ogImage: 
-  component: BlogPost
-  props:
-    title: "C++ Addons no Node.js"
-    description: "Uma pequena introdução ao uso de C++ Addons no Node.js"
-robots: index, follow
 description: Uma pequena introdução ao uso de C++ Addons no Node.js
 date: "2024-12-02T18:00:00Z"
 lang: pt-BR

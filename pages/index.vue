@@ -20,12 +20,7 @@
 </template>
 
 <script lang="ts" setup>
-defineOgImage({
-	component: "BlogPost",
-	props: {
-		title: "Rhyzzor's Blog",
-	},
-});
+defineOgImage("BlogPost", { title: "Rhyzzor's Blog" });
 
 useSeoMeta({
 	description: "A blog to share my interests and document my journey.",

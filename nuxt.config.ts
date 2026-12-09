@@ -5,18 +5,21 @@ export default defineNuxtConfig({
 	compatibilityDate: "2024-11-01",
 	devtools: { enabled: true },
 	routeRules: {
-		// ponytail: content only changes on deploy, so cache every page at the edge until the next one
-		"/**": { isr: true },
-		// the tag filter reads the query string, which ISR ignores
-		"/archive": { isr: false },
+		// content only changes on deploy, so every page is built once; /_og/ images are built with them
+		"/": { prerender: true },
+		"/about": { prerender: true },
+		"/projects": { prerender: true },
+		"/blog/**": { prerender: true },
+		"/rss.xml": { prerender: true },
+		// the tag filter reads the query string, so the archive renders per request
+		"/archive": { prerender: false },
 		"/blog": { redirect: { to: "/archive", statusCode: 301 } },
 	},
-	ogImage: {
-		fonts: ["MedievalSharp:400"],
-		componentOptions: {
-			global: true,
-		},
-	},
+	nitro: { prerender: { crawlLinks: true } },
+	// every page with an OG image is prerendered, so no runtime renderer (and no signing secret) is needed
+	ogImage: { zeroRuntime: true, defaults: { height: 630 } },
+	// the OG renderer only sees @nuxt/fonts families marked global
+	fonts: { families: [{ name: "MedievalSharp", weights: [400], global: true }] },
 	site: {
 		url: "https://blog.rhyzzor.com",
 		name: "Rhyzzor's Blog",

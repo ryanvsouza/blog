@@ -9,7 +9,7 @@ const escapeXml = (value: string) =>
 		.replaceAll("'", "&apos;");
 
 export default defineEventHandler(async (event) => {
-	const site = useSiteConfig(event);
+	const site = getSiteConfig(event);
 	const posts = await queryCollection(event, "blog")
 		.order("date", "DESC")
 		.all();

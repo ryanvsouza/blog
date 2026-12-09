@@ -54,8 +54,11 @@ const { data: post } = await useAsyncData(route.path, () => {
 	return queryCollection("blog").path(`/blog/${slug}`).first();
 });
 
-if (post.value?.ogImage) {
-	defineOgImage(post.value.ogImage);
+if (post.value) {
+	defineOgImage("BlogPost", {
+		title: post.value.title,
+		description: post.value.description,
+	});
 }
 
 useHead(post.value?.head ?? {});

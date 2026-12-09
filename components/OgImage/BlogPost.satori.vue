@@ -14,10 +14,10 @@ defineProps({
     style="display: flex; width: 100%; height: 100%; padding: 18px; background: linear-gradient(135deg, #f6d98c, #a8752a 50%, #5a3a10)"
   >
     <div
-      style="display: flex; width: 100%; height: 100%; padding: 6px; background: #120a02"
+      style="display: flex; flex: 1; padding: 6px; background: #120a02"
     >
       <div
-        style="display: flex; flex-direction: column; justify-content: space-between; width: 100%; height: 100%; padding: 48px 60px 36px; background: linear-gradient(to bottom, #2a1f14, #0f0b07); border: 2px solid #c9963c"
+        style="display: flex; flex: 1; flex-direction: column; justify-content: space-between; padding: 48px 60px 36px; background: linear-gradient(to bottom, #2a1f14, #0f0b07); border: 2px solid #c9963c"
       >
         <div style="display: flex; flex-direction: column">
           <div
