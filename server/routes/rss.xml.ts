@@ -1,5 +1,3 @@
-import parseDate from "~/utils/parse-date";
-
 const escapeXml = (value: string) =>
 	value
 		.replaceAll("&", "&amp;")
