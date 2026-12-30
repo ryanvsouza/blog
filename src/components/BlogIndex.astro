@@ -1,0 +1,38 @@
+---
+import type { Post } from "../lib/posts";
+import PostList from "./PostList.astro";
+
+interface Props {
+	posts: Post[];
+	tags: string[];
+	activeTag?: string;
+}
+
+const { posts, tags, activeTag } = Astro.props;
+
+// posts come sorted by date DESC, so the years come out in order
+const byYear = new Map<number, Post[]>();
+for (const post of posts) {
+	const year = post.data.date.getUTCFullYear();
+	byYear.set(year, [...(byYear.get(year) ?? []), post]);
+}
+---
+
+<section class="page wide">
+	<h1 class="page-title">{activeTag ? `Posts tagged “${activeTag}”` : "Blog"}</h1>
+	<p class="lead">What I learn while building the projects: setup, trade-offs and mistakes.</p>
+
+	<nav class="tag-filter" aria-label="Filter by tag">
+		<a href="/blog" class:list={{ active: !activeTag }}>all</a>
+		{tags.map((tag) => <a href={`/blog/tag/${tag}`} class:list={{ active: tag === activeTag }}>{tag}</a>)}
+	</nav>
+
+	{
+		[...byYear].map(([year, yearPosts]) => (
+			<div class="year">
+				<h2 class="section-title">{year}</h2>
+				<PostList posts={yearPosts} />
+			</div>
+		))
+	}
+</section>

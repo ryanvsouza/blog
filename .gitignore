@@ -1,10 +1,7 @@
-# Nuxt dev/build outputs
-.output
-.data
-.nuxt
-.nitro
-.cache
+# Astro build outputs
 dist
+.astro
+.vercel
 
 # Node dependencies
 node_modules

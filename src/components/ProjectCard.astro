@@ -1,0 +1,80 @@
+---
+import type { Project } from "../lib/projects";
+
+interface Props {
+	project: Project;
+}
+
+const { project } = Astro.props;
+const host = project.url ? new URL(project.url).hostname : "";
+
+// one string, so the line breaks are exactly the ones written here
+const terminal = [
+	'<span class="t-dim">$</span> npx translate-table',
+	'<span class="t-dim">?</span> table <span class="t-dim">›</span> products',
+	'<span class="t-dim">?</span> languages <span class="t-dim">›</span> pt-BR, es, fr',
+	'<span class="t-ok">✔</span> 1,284 rows translated',
+].join("\n");
+---
+
+<article class={`card span-${project.span}`} style={`--card-paper: ${project.paper}; --card-on: ${project.on}`}>
+	<div class="card-visual">
+		{
+			project.image && (
+				<figure class="photo taped">
+					<img
+						src={`/img/projects/${project.image}`}
+						alt={`${project.name} home page`}
+						width="960"
+						height="457"
+						loading="lazy"
+						decoding="async"
+					/>
+					<figcaption>{host}</figcaption>
+				</figure>
+			)
+		}
+		{
+			project.visual === "terminal" && (
+				<pre class="terminal taped" aria-hidden="true">
+					<code set:html={terminal} />
+				</pre>
+			)
+		}
+		{
+			project.visual === "paper" && (
+				<div class="paper" aria-hidden="true">
+					<span class="leaf l1" />
+					<span class="leaf l2" />
+					<span class="leaf l3 taped">
+						<b>ep. 01</b>
+						<i />
+						<i />
+					</span>
+				</div>
+			)
+		}
+	</div>
+
+	<div class="card-body">
+		<div class="card-head">
+			<h3>
+				{
+					project.url ? (
+						<a href={project.url} target="_blank" rel="noopener" class="card-link">
+							{project.name}
+							<span class="arrow" aria-hidden="true">↗</span>
+						</a>
+					) : (
+						project.name
+					)
+				}
+			</h3>
+			<span class="pill">{project.status}</span>
+		</div>
+		<p class="card-text">{project.description}</p>
+		<ul class="chips">
+			{project.tech.map((tech) => <li>{tech}</li>)}
+		</ul>
+	</div>
+</article>

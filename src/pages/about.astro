@@ -1,0 +1,41 @@
+---
+import Base from "../layouts/Base.astro";
+import { SITE } from "../lib/site";
+
+const jsonLd = [
+	{
+		"@type": "ProfilePage",
+		"@id": `${SITE.url}/about#page`,
+		url: `${SITE.url}/about`,
+		mainEntity: { "@id": `${SITE.url}/#person` },
+	},
+];
+---
+
+<Base
+	title="About"
+	description="Ryan Vieira (Rhyzzor), a software developer from Brazil working with TypeScript, Node.js and PostgreSQL."
+	jsonLd={jsonLd}
+>
+	<section class="page">
+		<h1 class="page-title">About</h1>
+		<div class="about-body">
+			<div class="avatar-wrap taped"><img src={SITE.avatar} alt="Ryan Vieira" width="112" height="112" /></div>
+			<p>
+				I'm <strong>Ryan Vieira</strong>, also known as <strong>Rhyzzor</strong>, a software developer from Brazil.
+				I work mostly with TypeScript, Node.js and PostgreSQL, and I like digging into how things work under the
+				hood: databases, runtimes and the systems in between.
+			</p>
+			<p>
+				The <a href="/">projects</a> on the home page are what I build, and the <a href="/blog">blog</a> is where
+				I write down what I learn while building them. Posts come from things I actually used or ran into at work
+				and in side projects, so they include the setup, the trade-offs and the mistakes.
+			</p>
+			<p>
+				Find me on <a href={SITE.github} target="_blank" rel="noopener">GitHub</a> and
+				<a href={SITE.linkedin} target="_blank" rel="noopener">LinkedIn</a>, or follow new posts through the
+				<a href="/rss.xml">RSS feed</a>.
+			</p>
+		</div>
+	</section>
+</Base>

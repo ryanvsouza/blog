@@ -1,0 +1,252 @@
+---
+import "@fontsource-variable/figtree";
+import "@fontsource/bagel-fat-one";
+import "@fontsource/caveat/700.css";
+import "@fontsource-variable/jetbrains-mono";
+import "../styles/global.css";
+import { SITE, person } from "../lib/site";
+
+interface Props {
+	title?: string;
+	description?: string;
+	// path of the OG image, e.g. /og/home.png
+	image?: string;
+	type?: "website" | "article";
+	lang?: string;
+	published?: Date;
+	modified?: Date;
+	tags?: string[];
+	// schema.org nodes of this page, added next to the Person and WebSite ones
+	jsonLd?: Record<string, unknown>[];
+	noindex?: boolean;
+}
+
+const {
+	title,
+	description = SITE.description,
+	image = "/og/home.png",
+	type = "website",
+	lang = "en",
+	published,
+	modified,
+	tags = [],
+	jsonLd = [],
+	noindex = false,
+} = Astro.props;
+
+const fullTitle = title ? `${title} · ${SITE.name}` : SITE.title;
+// build.format "file" makes the pathname end in .html at build time; the public URL does not
+const path = Astro.url.pathname.replace(/(\/index)?\.html$/, "") || "/";
+const canonical = new URL(path, SITE.url).href;
+const imageUrl = new URL(image, SITE.url).href;
+const ogLocale = lang === "pt-BR" ? "pt_BR" : "en_US";
+
+const graph = {
+	"@context": "https://schema.org",
+	"@graph": [
+		person,
+		{
+			"@type": "WebSite",
+			"@id": `${SITE.url}/#website`,
+			url: SITE.url,
+			name: SITE.name,
+			description: SITE.description,
+			publisher: { "@id": person["@id"] },
+			inLanguage: "en",
+		},
+		...jsonLd,
+	],
+};
+---
+
+<!doctype html>
+<html lang={lang}>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{fullTitle}</title>
+		<meta name="description" content={description} />
+		<meta name="author" content={SITE.name} />
+		<meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large"} />
+		<meta name="theme-color" content="#d3ad78" />
+		<meta name="google-site-verification" content={SITE.googleSiteVerification} />
+		<link rel="canonical" href={canonical} />
+
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" sizes="48x48" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		<link rel="alternate" type="application/rss+xml" title="Rhyzzor's Blog" href="/rss.xml" />
+		<link rel="sitemap" href="/sitemap-index.xml" />
+
+		<meta property="og:site_name" content={SITE.name} />
+		<meta property="og:type" content={type} />
+		<meta property="og:title" content={fullTitle} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:locale" content={ogLocale} />
+		<meta property="og:image" content={imageUrl} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={fullTitle} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={imageUrl} />
+		{published && <meta property="article:published_time" content={published.toISOString()} />}
+		{modified && <meta property="article:modified_time" content={modified.toISOString()} />}
+		{tags.map((tag) => <meta property="article:tag" content={tag} />)}
+
+		<script type="application/ld+json" set:html={JSON.stringify(graph)} />
+	</head>
+	<body>
+		<a class="skip" href="#main">Skip to content</a>
+		<header class="topbar">
+			<div class="wrap">
+				<a href="/" class="brand"><span class="brand-mark" aria-hidden="true"></span>Rhyzzor</a>
+				<nav aria-label="Main">
+					<a href="/" aria-current={path === "/" ? "page" : undefined}>Projects</a>
+					<a href="/blog" aria-current={path.startsWith("/blog") ? "page" : undefined}>Blog</a>
+					<a href="/about" aria-current={path === "/about" ? "page" : undefined}>About</a>
+				</nav>
+			</div>
+		</header>
+
+		<main id="main" class="wrap">
+			<slot />
+		</main>
+
+		<footer class="footer">
+			<div class="wrap">
+				<span>© 2025 – {new Date().getFullYear()} Rhyzzor</span>
+				<span class="footer-links">
+					<a href={SITE.github} target="_blank" rel="noopener">GitHub</a>
+					<a href={SITE.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+					<a href="/rss.xml">RSS</a>
+				</span>
+			</div>
+		</footer>
+
+		<script>
+			const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+			const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+			if (!calm) {
+				// diorama layers slide by their depth as the pointer moves
+				const diorama = document.querySelector<SVGSVGElement>(".diorama");
+				const layers = document.querySelectorAll<SVGGElement>(".diorama .layer");
+				if (diorama) {
+					new IntersectionObserver(([entry]) => diorama.classList.toggle("off", !entry.isIntersecting)).observe(diorama);
+					let frame = 0;
+					document.addEventListener("pointermove", (event) => {
+						if (frame) return;
+						frame = requestAnimationFrame(() => {
+							frame = 0;
+							const x = event.clientX / innerWidth - 0.5;
+							const y = event.clientY / innerHeight - 0.5;
+							for (const layer of layers) {
+								const depth = Number(layer.dataset.depth);
+								layer.style.transform = `translate(${-x * depth * 22}px, ${-y * depth * 12}px)`;
+							}
+						});
+					});
+				}
+			}
+
+			if (!calm && fine) {
+				const colors = ["#f2b134", "#e8553d", "#2a9d8f", "#f4b6a6", "#86b98a", "#fff3d0"];
+				const star = "polygon(50% 0,62% 36%,100% 38%,70% 60%,80% 100%,50% 76%,20% 100%,30% 60%,0 38%,38% 36%)";
+				const rand = (a: number, b: number) => a + Math.random() * (b - a);
+				const pick = () => colors[Math.floor(Math.random() * colors.length)];
+
+				// one paper scrap: starts at (x, y), flies by (dx, dy), spins, shrinks away
+				const scrap = (x: number, y: number, dx: number, dy: number, size: number, shape: "star" | "bit", ms: number) => {
+					const el = document.createElement("i");
+					el.className = "fx";
+					el.style.width = `${size}px`;
+					el.style.height = `${shape === "star" ? size : size * 0.6}px`;
+					el.style.background = pick();
+					if (shape === "star") el.style.clipPath = star;
+					document.body.append(el);
+					const spin = rand(-260, 260);
+					el.animate(
+						[
+							{ transform: `translate(${x}px, ${y}px) rotate(0deg) scale(1)`, opacity: 1 },
+							{ transform: `translate(${x + dx * 0.7}px, ${y + dy * 0.6}px) rotate(${spin * 0.6}deg) scale(0.9)`, opacity: 1, offset: 0.55 },
+							{ transform: `translate(${x + dx}px, ${y + dy + 40}px) rotate(${spin}deg) scale(0)`, opacity: 0 },
+						],
+						{ duration: ms, easing: "cubic-bezier(.2,.7,.4,1)" },
+					).onfinish = () => el.remove();
+				};
+
+				// fairy dust trail
+				let lx = 0;
+				let ly = 0;
+				document.addEventListener("pointermove", (e) => {
+					if (Math.hypot(e.clientX - lx, e.clientY - ly) < 26) return;
+					lx = e.clientX;
+					ly = e.clientY;
+					scrap(lx - 6, ly - 6, rand(-14, 14), rand(10, 34), rand(9, 16), "star", rand(650, 950));
+				});
+
+				// click: confetti burst
+				document.addEventListener("pointerdown", (e) => {
+					for (let i = 0; i < 18; i++) {
+						const angle = rand(0, Math.PI * 2);
+						const power = rand(40, 120);
+						const isStar = i % 3 === 0;
+						scrap(e.clientX - 4, e.clientY - 4, Math.cos(angle) * power, Math.sin(angle) * power - 30, isStar ? rand(10, 16) : rand(7, 12), isStar ? "star" : "bit", rand(700, 1100));
+					}
+				});
+
+				// polaroid / paper floats toward the pointer inside its card
+				for (const card of document.querySelectorAll<HTMLElement>(".card")) {
+					const art = card.querySelector<HTMLElement>(".photo, .terminal, .paper");
+					if (!art) continue;
+					card.addEventListener("pointermove", (e) => {
+						const r = card.getBoundingClientRect();
+						const x = (e.clientX - r.left) / r.width - 0.5;
+						const y = (e.clientY - r.top) / r.height - 0.5;
+						art.style.translate = `${x * 12}px ${y * 8}px`;
+						art.style.rotate = `${x * 2.4}deg`;
+					});
+					card.addEventListener("pointerleave", () => {
+						art.style.translate = "";
+						art.style.rotate = "";
+					});
+				}
+
+				// hero title: every letter hops when touched
+				const title = document.querySelector<HTMLElement>(".hero-title");
+				if (title) {
+					title.setAttribute("aria-label", title.textContent ?? "");
+					const walk = (node: Node) => {
+						for (const child of [...node.childNodes]) {
+							if (child.nodeType === Node.ELEMENT_NODE) {
+								walk(child);
+							} else if (child.nodeType === Node.TEXT_NODE) {
+								const frag = document.createDocumentFragment();
+								for (const token of (child.textContent ?? "").split(/(\s+)/)) {
+									if (!/\p{L}/u.test(token)) {
+										frag.append(token);
+										continue;
+									}
+									const word = document.createElement("span");
+									word.className = "w";
+									word.setAttribute("aria-hidden", "true");
+									for (const ch of token) {
+										const letter = document.createElement("span");
+										letter.className = "ch";
+										letter.textContent = ch;
+										word.append(letter);
+									}
+									frag.append(word);
+								}
+								child.replaceWith(frag);
+							}
+						}
+					};
+					walk(title);
+				}
+			}
+		</script>
+	</body>
+</html>

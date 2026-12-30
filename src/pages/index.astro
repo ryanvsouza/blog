@@ -1,0 +1,98 @@
+---
+import Diorama from "../components/Diorama.astro";
+import PostList from "../components/PostList.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import Base from "../layouts/Base.astro";
+import { projects } from "../lib/projects";
+import { getPosts } from "../lib/posts";
+import { SITE } from "../lib/site";
+
+const posts = (await getPosts()).slice(0, 3);
+
+const jsonLd = [
+	{
+		"@type": "CollectionPage",
+		"@id": `${SITE.url}/#projects`,
+		url: SITE.url,
+		name: "Projects by Rhyzzor",
+		isPartOf: { "@id": `${SITE.url}/#website` },
+		mainEntity: {
+			"@type": "ItemList",
+			itemListElement: projects.map((project, index) => ({
+				"@type": "ListItem",
+				position: index + 1,
+				name: project.name,
+				description: project.description,
+				...(project.url && { url: project.url }),
+			})),
+		},
+	},
+];
+---
+
+<Base jsonLd={jsonLd}>
+	<div class="hero-wrap">
+	<div class="hero-shadow" aria-hidden="true"><i></i></div>
+	<section class="hero">
+		<span class="spark s1" aria-hidden="true"></span>
+		<span class="spark s2" aria-hidden="true"></span>
+		<span class="spark s3" aria-hidden="true"></span>
+		<span class="spark s4" aria-hidden="true"></span>
+		<span class="spark s5" aria-hidden="true"></span>
+		<span class="spark s6" aria-hidden="true"></span>
+		<span class="spark s7" aria-hidden="true"></span>
+		<div>
+		<p class="eyebrow"><span class="dot"></span>Building Mencio, Dá pra Viver? and Estúdio de Papel</p>
+		<h1 class="hero-title">I build <mark>software</mark>&#8288;, <u>products</u> and videos.</h1>
+		<p class="lead">
+			I'm Ryan Vieira (Rhyzzor), a software developer from Brazil. These are the projects I'm working on, from
+			desktop apps to a paper-craft animation studio.
+		</p>
+		<p class="hero-actions">
+			<a href="#projects" class="button button-primary">See projects</a>
+			<a href="/blog" class="button">Read the blog</a>
+			<a href={SITE.github} class="button" target="_blank" rel="noopener">
+				<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>
+				GitHub
+			</a>
+			<a href={SITE.linkedin} class="button" target="_blank" rel="noopener">
+				<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 5.5h3V15H1V5.5ZM2.5 1a1.75 1.75 0 1 1 0 3.5 1.75 1.75 0 0 1 0-3.5ZM6 5.5h2.9v1.3h.04c.4-.76 1.38-1.56 2.84-1.56 3.04 0 3.6 2 3.6 4.6V15h-3v-4.5c0-1.07-.02-2.45-1.5-2.45-1.5 0-1.73 1.17-1.73 2.37V15H6V5.5Z"/></svg>
+				LinkedIn
+			</a>
+		</p>
+		</div>
+		<div class="hero-art">
+			<div class="stamp-wrap">
+				<div class="stamp"><Diorama /></div>
+				<svg class="postmark" viewBox="0 0 170 84" aria-hidden="true">
+					<circle cx="42" cy="42" r="34" fill="none" stroke="currentColor" stroke-width="3" />
+					<circle cx="42" cy="42" r="27" fill="none" stroke="currentColor" stroke-width="1.5" />
+					<text x="42" y="39" text-anchor="middle" font-size="10">RHYZZOR</text>
+					<text x="42" y="53" text-anchor="middle" font-size="9">BRASIL</text>
+					<path d="M82 24q10-8 20 0t20 0t20 0M82 40q10-8 20 0t20 0t20 0M82 56q10-8 20 0t20 0t20 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+				</svg>
+			</div>
+			<p class="doodle" aria-hidden="true">
+				move your mouse
+				<svg viewBox="0 0 90 46"><path d="M4 8C26 44 62 40 82 12M82 12l-14 2M82 12l-2 14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></svg>
+			</p>
+		</div>
+	</section>
+	</div>
+
+	<div class="section-head">
+		<h2 id="projects" class="section-title">Projects</h2>
+		<span class="section-note">click a card to visit it</span>
+	</div>
+	<div class="bento">
+		{projects.map((project) => <ProjectCard project={project} />)}
+	</div>
+
+	<div class="cutline" aria-hidden="true">✂</div>
+	<div class="section-head">
+		<h2 class="section-title">Latest posts</h2>
+		<span class="section-note">pinned in order, newest first</span>
+	</div>
+	<PostList posts={posts} />
+	<p class="post-more"><a href="/blog">All posts →</a></p>
+</Base>

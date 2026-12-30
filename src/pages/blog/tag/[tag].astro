@@ -1,0 +1,23 @@
+---
+import BlogIndex from "../../../components/BlogIndex.astro";
+import Base from "../../../layouts/Base.astro";
+import { getPosts, getTags } from "../../../lib/posts";
+
+export async function getStaticPaths() {
+	const posts = await getPosts();
+	return getTags(posts).map((tag) => ({
+		params: { tag },
+		props: {
+			tag,
+			tags: getTags(posts),
+			posts: posts.filter((post) => post.data.tags.includes(tag)),
+		},
+	}));
+}
+
+const { tag, tags, posts } = Astro.props;
+---
+
+<Base title={`Posts tagged ${tag}`} description={`Posts about ${tag} on Rhyzzor's Blog.`}>
+	<BlogIndex posts={posts} tags={tags} activeTag={tag} />
+</Base>

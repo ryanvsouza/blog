@@ -1,0 +1,115 @@
+---
+// A paper shadow-box: every layer is a cut sheet at a different depth.
+// The pointer moves the layers by their depth (script in Base.astro).
+// The scene runs a slow day/night loop (CSS only, see global.css).
+---
+
+<svg class="diorama" viewBox="0 0 480 400" role="img" aria-label="A paper diorama: a house on green hills with a sun and a moon taking turns, clouds, birds and a paper plane">
+	<defs>
+		<clipPath id="scene"><rect x="30" y="30" width="420" height="340" rx="6" /></clipPath>
+	</defs>
+
+	<!-- frame -->
+	<rect x="8" y="8" width="464" height="384" rx="12" fill="#fbf4e4" class="d-frame" />
+	<rect x="30" y="30" width="420" height="340" rx="6" fill="#8fd0c6" class="tone sky" style="--d:#8fd0c6;--k:#f2a07b;--n:#26335c" />
+
+	<g clip-path="url(#scene)">
+		<!-- stars -->
+		<g class="layer" data-depth="0.15">
+			<g class="night-only">
+				<g fill="#fff3d0">
+					<circle class="tw" cx="70" cy="70" r="4.6" />
+					<circle class="tw" cx="120" cy="52" r="3.4" style="animation-delay:-1s" />
+					<circle class="tw" cx="196" cy="88" r="4.2" style="animation-delay:-2s" />
+					<circle class="tw" cx="244" cy="50" r="3.8" style="animation-delay:-.5s" />
+					<circle class="tw" cx="300" cy="84" r="3.4" style="animation-delay:-1.6s" />
+					<circle class="tw" cx="420" cy="62" r="4.6" style="animation-delay:-2.4s" />
+					<circle class="tw" cx="160" cy="140" r="3.0" style="animation-delay:-.8s" />
+					<circle class="tw" cx="62" cy="168" r="3.8" style="animation-delay:-1.9s" />
+					<circle class="tw" cx="228" cy="150" r="3.4" style="animation-delay:-2.8s" />
+				</g>
+			</g>
+		</g>
+
+		<!-- sun and moon take turns behind the hills -->
+		<g class="layer" data-depth="0.25">
+			<g class="sun">
+				<circle class="rays" cx="352" cy="118" r="74" fill="none" stroke="#f7cc63" stroke-width="7" stroke-dasharray="3 15" stroke-linecap="round" />
+				<circle cx="352" cy="118" r="56" fill="#f2b134" class="cut" />
+				<circle cx="352" cy="118" r="38" fill="#f7cc63" />
+			</g>
+			<g class="moon">
+				<circle cx="352" cy="118" r="44" fill="#fff3d0" class="cut" />
+				<circle cx="338" cy="104" r="9" fill="#e6d8b0" />
+				<circle cx="366" cy="128" r="12" fill="#e6d8b0" />
+				<circle cx="344" cy="136" r="5" fill="#e6d8b0" />
+			</g>
+		</g>
+
+		<!-- clouds drift -->
+		<g class="layer" data-depth="0.5">
+			<g class="drift tone" fill="#fff8ea" style="--d:#fff8ea;--k:#f7c9b0;--n:#6e7da3">
+				<g class="cut">
+					<circle cx="104" cy="120" r="18" />
+					<circle cx="128" cy="108" r="24" />
+					<circle cx="156" cy="120" r="18" />
+					<rect x="104" y="120" width="52" height="18" rx="9" />
+				</g>
+			</g>
+			<g class="drift slow tone" fill="#fff8ea" style="--d:#fff8ea;--k:#f7c9b0;--n:#6e7da3">
+				<g class="cut">
+					<circle cx="248" cy="74" r="12" />
+					<circle cx="266" cy="66" r="17" />
+					<circle cx="286" cy="75" r="12" />
+					<rect x="248" y="75" width="38" height="12" rx="6" />
+				</g>
+			</g>
+		</g>
+
+		<!-- birds -->
+		<g class="layer" data-depth="0.7">
+			<g class="bird" style="--y:150px;--t:19s;--s:0s"><path d="M0 0q6-8 12 0q6-8 12 0" fill="none" stroke="#264653" stroke-width="2.6" stroke-linecap="round" /></g>
+			<g class="bird small" style="--y:182px;--t:23s;--s:-8s"><path d="M0 0q6-8 12 0q6-8 12 0" fill="none" stroke="#264653" stroke-width="2.6" stroke-linecap="round" /></g>
+			<g class="bird small" style="--y:130px;--t:21s;--s:-13s"><path d="M0 0q6-8 12 0q6-8 12 0" fill="none" stroke="#264653" stroke-width="2.6" stroke-linecap="round" /></g>
+		</g>
+
+		<g class="layer" data-depth="0.9">
+			<path class="cut tone" fill="#86b98a" style="--d:#86b98a;--k:#b39a7a;--n:#2f4d5e" d="M20 272 C100 206 190 214 262 252 C330 288 400 232 460 246 L460 380 L20 380 Z" />
+		</g>
+		<g class="layer" data-depth="1.4">
+			<path class="cut tone" fill="#2a9d8f" style="--d:#2a9d8f;--k:#3d8a7a;--n:#1b4a55" d="M20 314 C86 258 168 266 238 298 C318 332 392 288 460 302 L460 380 L20 380 Z" />
+			<g class="cut">
+				<polygon class="tree tone" points="86,292 102,246 118,292" fill="#1f776c" style="--d:#1f776c;--k:#25675d;--n:#12383f" />
+				<polygon class="tree tone" points="124,296 138,258 152,296" fill="#1f776c" style="--d:#1f776c;--k:#25675d;--n:#12383f;animation-delay:-1.4s,0s" />
+				<rect x="338" y="262" width="9" height="20" fill="#c2402b" />
+				<rect class="tone" x="304" y="288" width="48" height="36" fill="#fbf4e4" style="--d:#fbf4e4;--k:#f0d9c0;--n:#b9b4b8" />
+				<polygon class="tone" points="298,290 328,260 358,290" fill="#e8553d" style="--d:#e8553d;--k:#cf4a3a;--n:#8a3a40" />
+				<rect class="win tone" x="322" y="300" width="13" height="24" fill="#f2b134" style="--d:#f2b134;--k:#ffd890;--n:#ffe27a" />
+				<rect class="win tone" x="338" y="298" width="9" height="9" fill="#8fd0c6" style="--d:#8fd0c6;--k:#ffd890;--n:#ffe27a" />
+			</g>
+			<!-- chimney smoke -->
+			<g fill="#fff8ea">
+				<circle class="smoke" cx="342" cy="260" r="5" />
+				<circle class="smoke" cx="342" cy="260" r="5" style="animation-delay:-1.4s" />
+				<circle class="smoke" cx="342" cy="260" r="5" style="animation-delay:-2.8s" />
+			</g>
+		</g>
+		<g class="layer" data-depth="2">
+			<path class="cut tone" fill="#264653" style="--d:#264653;--k:#2a3d4f;--n:#14232e" d="M20 350 C120 318 204 334 282 354 C352 372 412 342 460 348 L460 380 L20 380 Z" />
+			<!-- fireflies -->
+			<g class="night-only" fill="#ffe98a">
+				<circle class="fly" cx="90" cy="338" r="4.5" />
+				<circle class="fly" cx="160" cy="352" r="3.6" style="animation-delay:-2s" />
+				<circle class="fly" cx="250" cy="346" r="4.5" style="animation-delay:-4s" />
+				<circle class="fly" cx="390" cy="340" r="3.9" style="animation-delay:-1s" />
+				<circle class="fly" cx="430" cy="356" r="3.3" style="animation-delay:-3s" />
+			</g>
+		</g>
+		<g class="layer plane-layer" data-depth="3">
+			<g class="plane cut">
+				<polygon points="138,196 214,160 170,204" fill="#e8553d" />
+				<polygon points="170,204 214,160 158,210" fill="#c2402b" />
+			</g>
+		</g>
+	</g>
+</svg>

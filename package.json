@@ -1,37 +1,30 @@
 {
-	"name": "nuxt-app",
+	"name": "blog",
 	"private": true,
 	"type": "module",
 	"engines": {
 		"node": "^22.22.3 || ^24.15.0 || >=26.0.0"
 	},
 	"scripts": {
-		"build": "nuxt build",
-		"dev": "nuxt dev",
-		"generate": "nuxt generate",
-		"preview": "nuxt preview",
-		"postinstall": "nuxt prepare",
-		"format": "biome format --write"
+		"dev": "astro dev",
+		"build": "astro check && astro build",
+		"preview": "astro preview",
+		"format": "biome format --write src"
 	},
 	"dependencies": {
-		"@nuxt/content": "3.17.0",
-		"@nuxt/fonts": "1.2.2",
-		"@nuxt/image": "2.2.1",
-		"@nuxtjs/seo": "6.1.0",
+		"@astrojs/rss": "4.0.20",
+		"@astrojs/sitemap": "3.7.8",
+		"@fontsource-variable/figtree": "6.0.0",
+		"@fontsource-variable/jetbrains-mono": "6.0.1",
+		"@fontsource/bagel-fat-one": "5.3.1",
+		"@fontsource/caveat": "6.0.1",
 		"@resvg/resvg-js": "2.6.2",
-		"@unhead/vue": "3.5.5",
-		"nuxt": "4.7.1",
-		"nuxt-og-image": "7.3.1",
-		"satori": "0.64.3",
-		"unstorage": "1.17.6",
-		"vue": "3.5.47",
-		"vue-router": "5.6.1"
+		"astro": "7.5.5",
+		"satori": "0.64.3"
 	},
 	"devDependencies": {
+		"@astrojs/check": "0.9.12",
 		"@biomejs/biome": "1.9.4",
-		"sass-embedded": "1.86.3"
-	},
-	"overrides": {
-		"ws": "^8.23.1"
+		"typescript": "6.0.3"
 	}
 }

@@ -6,8 +6,8 @@
 		"useIgnoreFile": false
 	},
 	"files": {
-		"ignoreUnknown": false,
-		"ignore": [".nuxt", ".output", "node_modules", "public"]
+		"ignoreUnknown": true,
+		"ignore": [".astro", "dist", "node_modules", "public"]
 	},
 	"formatter": {
 		"enabled": true,
