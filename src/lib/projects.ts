@@ -33,7 +33,7 @@ export const projects: Project[] = [
 	{
 		name: "Dá pra Viver?",
 		description:
-			"Site of my YouTube channel about small businesses, with a free calculator for each business and spreadsheets sold through Mercado Pago.",
+			"Site of my Instagram and TikTok channel about small businesses, with a free calculator for each business and spreadsheets sold through Mercado Pago.",
 		tech: ["Astro", "Fastify", "PostgreSQL"],
 		status: "Live",
 		paper: "#f2b134",
@@ -45,7 +45,7 @@ export const projects: Project[] = [
 	{
 		name: "Estúdio de Papel",
 		description:
-			"Paper-craft animation studio that makes the videos, art and voices for my channels.",
+			"Paper-craft animation studio that makes the videos, art and voices for my Instagram and TikTok.",
 		tech: ["Animation", "Automation"],
 		status: "Ongoing",
 		paper: "#e8553d",
