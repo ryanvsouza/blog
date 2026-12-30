@@ -5,13 +5,13 @@
 		{
 			"source": "/archive",
 			"has": [{ "type": "query", "key": "tag", "value": "(?<tag>.+)" }],
-			"destination": "/blog/tag/:tag",
+			"destination": "/blog/tag/:tag?",
 			"permanent": true
 		},
 		{
 			"source": "/blog",
 			"has": [{ "type": "query", "key": "tag", "value": "(?<tag>.+)" }],
-			"destination": "/blog/tag/:tag",
+			"destination": "/blog/tag/:tag?",
 			"permanent": true
 		},
 		{ "source": "/archive", "destination": "/blog", "permanent": true },
