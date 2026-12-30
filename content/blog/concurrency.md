@@ -1,6 +1,6 @@
 ---
-description: A simple way to learn about concurrency and a little bit about processors.
-title: Subroutines, coroutines, concurrency, parallelism and race condition
+description: "Coroutine vs subroutine, explained simply: how each one runs, then concurrency, parallelism and race conditions, with drawings."
+title: "Coroutine vs subroutine: concurrency, parallelism and race condition explained"
 date: "2025-01-24T12:05:00Z"
 lang: en
 tags: [concurrency, cpu, fundamentals]
@@ -44,6 +44,13 @@ coroutine() // 1
 coroutine() // 2
 coroutine() // 3
 ```
+
+## Coroutine vs subroutine: the difference
+
+- **Subroutine:** you call it, it runs from the first line to the end and returns. Call it again and it starts from the beginning, with no memory of the previous call.
+- **Coroutine:** it can pause in the middle, hand control back, and later resume exactly where it stopped, with its local state intact.
+
+That ability to pause and resume is what lets one thread juggle many tasks, which is the core of concurrency.
 
 ## Parallelism
 
